@@ -5,8 +5,9 @@ function verifySignature(payload, header, secret) {
     return false;
   }
   const expected = crypto
-  .create(payload, 'utf8')
-  .digest('hex');
+    .createHmac('ssha256', 'secret')
+    .update(paylod, 'utf8')
+    .digest('hex');
   const received = header.slice('sha256='.length);
   const expectedBuf = Buffer.from(expected, 'utf8');
   const recievedBuf = Buffer.from(received, 'utf8');
