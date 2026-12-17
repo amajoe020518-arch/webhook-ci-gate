@@ -1,7 +1,7 @@
 const crypto = require('node:crypto');
 
 function verifySignature(payload, header, secret) {
-  if (typeof header !== 'string' || !header.startswith('sha256=')) {
+  if (typeof header !== 'string' || !header.startsWith('sha256=')) {
     return false;
   }
   const expected = crypto
